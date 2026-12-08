@@ -115,3 +115,65 @@ export const updateMySkills = async (userId, { skillIds }) => {
 
   return formatProfile(profile);
 };
+
+export const addMySkills = async (userId, { skillIds }) => {
+  const ids = [...new Set(skillIds)];
+
+  const found = await prisma.skill.findMany({
+    where: { id: { in: ids }, isActive: true },
+    select: { id: true },
+  });
+  if (found.length !== ids.length) {
+    throw new ApiError(400, "One or more skills are invalid or unavailable");
+  }
+
+  const profile = await prisma.$transaction(async (tx) => {
+    const saved = await tx.freelancerProfile.upsert({
+      where: { userId },
+      update: {},
+      create: { userId },
+      select: { id: true },
+    });
+
+    const current = await tx.freelancerSkill.findMany({
+      where: { freelancerId: saved.id },
+      select: { skillId: true },
+    });
+    const currentIds = new Set(current.map((c) => c.skillId));
+    const newIds = ids.filter((id) => !currentIds.has(id));
+
+    if (current.length + newIds.length > 15) {
+      throw new ApiError(400, "You can select at most 15 skills");
+    }
+
+    if (newIds.length > 0) {
+      await tx.freelancerSkill.createMany({
+        data: newIds.map((skillId) => ({ freelancerId: saved.id, skillId })),
+        skipDuplicates: true,
+      });
+    }
+
+    return syncSetupFlag(tx, saved.id);
+  });
+
+  return formatProfile(profile);
+};
+
+export const removeMySkill = async (userId, skillId) => {
+  const row = await prisma.freelancerProfile.findUnique({
+    where: { userId },
+    select: { id: true },
+  });
+  if (!row) throw new ApiError(404, "Skill not found on your profile");
+
+  const profile = await prisma.$transaction(async (tx) => {
+    const { count } = await tx.freelancerSkill.deleteMany({
+      where: { freelancerId: row.id, skillId },
+    });
+    if (count === 0) throw new ApiError(404, "Skill not found on your profile");
+
+    return syncSetupFlag(tx, row.id);
+  });
+
+  return formatProfile(profile);
+};

@@ -18,3 +18,10 @@ export const updateSkillsSchema = z.object({
     .array(z.string().uuid("Invalid skill id"))
     .max(15, "You can select at most 15 skills"),
 });
+
+export const addSkillsSchema = z.object({
+  skillIds: z
+    .array(z.string().uuid("Invalid skill id"))
+    .min(1, "Provide at least one skill")
+    .max(15),
+});
