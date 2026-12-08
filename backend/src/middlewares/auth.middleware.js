@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import prisma from "../lib/prisma.js";
-import { ApiError } from "../utils/ApiError.js";
-import { asyncHandler } from "../utils/asyncHandler.js";
+import ApiError  from "../utils/ApiError.js";
+import asyncHandler  from "../utils/asyncHandler.js";
 
 export const authenticate = asyncHandler(async (req, res, next) => {
   const header = req.headers.authorization;

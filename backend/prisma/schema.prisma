@@ -30,5 +30,53 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
+  freelancerProfile FreelancerProfile?
+
   @@map("users")
+}
+
+model Category {
+  id          String  @id @default(uuid())
+  name        String  @unique
+  isActive    Boolean @default(true)
+  freelancers FreelancerProfile[]
+
+  @@map("categories")
+}
+
+model Skill {
+  id          String  @id @default(uuid())
+  name        String  @unique
+  isActive    Boolean @default(true)
+  freelancers FreelancerSkill[]
+
+  @@map("skills")
+}
+
+model FreelancerProfile {
+  id               String    @id @default(uuid())
+  userId           String    @unique
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bio              String?
+  hourlyRate       Decimal?  @db.Decimal(10, 2) // NPR
+  categoryId       String?
+  category         Category? @relation(fields: [categoryId], references: [id])
+  skills           FreelancerSkill[]
+  setupCompletedAt DateTime? // server-only: null = incomplete
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([categoryId])
+  @@index([setupCompletedAt])
+  @@map("freelancer_profiles")
+}
+
+model FreelancerSkill {
+  freelancerId String
+  skillId      String
+  freelancer   FreelancerProfile @relation(fields: [freelancerId], references: [id], onDelete: Cascade)
+  skill        Skill             @relation(fields: [skillId], references: [id])
+
+  @@id([freelancerId, skillId])
+  @@map("freelancer_skills")
 }
