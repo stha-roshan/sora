@@ -1,0 +1,70 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.roleGroup {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.roleLegend {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.roleGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 420px) {
+  .roleGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.roleCard:hover {
+  border-color: var(--primary);
+}
+
+.roleCardActive {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.roleTitle {
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.roleDesc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.roleError {
+  margin-top: 6px;
+  font-size: 0.825rem;
+  color: var(--danger);
+}
