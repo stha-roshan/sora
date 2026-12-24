@@ -6,6 +6,8 @@ import { RegisterPage } from "./pages/RegisterPage";
 import { LoginPage } from "./pages/LoginPage";
 import { SetupPage } from "./pages/SetupPage";
 import { HomePage } from "./pages/HomePage";
+import { PostJobPage } from "./pages/PostJobPage";
+import { JobDetailPage } from "./pages/JobDetailPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 export function App() {
@@ -47,6 +49,24 @@ export function App() {
             element={
               <ProtectedRoute>
                 <HomePage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/jobs/new"
+            element={
+              <ProtectedRoute allowedRoles={["CLIENT"]}>
+                <PostJobPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/jobs/:id"
+            element={
+              <ProtectedRoute>
+                <JobDetailPage />
               </ProtectedRoute>
             }
           />

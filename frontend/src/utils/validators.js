@@ -101,3 +101,112 @@ export function validateHourlyRate(rateValue) {
   }
   return "";
 }
+
+export const JOB_TITLE_MIN = 5;
+export const JOB_TITLE_MAX = 120;
+export const JOB_DESCRIPTION_MIN = 30;
+export const JOB_DESCRIPTION_MAX = 5000;
+export const JOB_SKILLS_MIN = 1;
+export const JOB_SKILLS_MAX = 10;
+export const JOB_BUDGET_MAX = 10000000;
+
+export function getTomorrowDateString() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const year = tomorrow.getFullYear();
+  const month = String(tomorrow.getMonth() + 1).padStart(2, "0");
+  const day = String(tomorrow.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function validateJobField(field, values) {
+  switch (field) {
+    case "title": {
+      const title = (values.title || "").trim();
+      if (!title) return "Title is required";
+      if (title.length < JOB_TITLE_MIN) {
+        return `Title must be at least ${JOB_TITLE_MIN} characters`;
+      }
+      if (title.length > JOB_TITLE_MAX) {
+        return `Title must be ${JOB_TITLE_MAX} characters or fewer`;
+      }
+      return "";
+    }
+    case "description": {
+      const description = (values.description || "").trim();
+      if (!description) return "Description is required";
+      if (description.length < JOB_DESCRIPTION_MIN) {
+        return `Description must be at least ${JOB_DESCRIPTION_MIN} characters`;
+      }
+      if (description.length > JOB_DESCRIPTION_MAX) {
+        return `Description must be ${JOB_DESCRIPTION_MAX} characters or fewer`;
+      }
+      return "";
+    }
+    case "categoryId": {
+      if (!values.categoryId) return "Please select a category";
+      return "";
+    }
+    case "skillIds": {
+      const count = Array.isArray(values.skillIds) ? values.skillIds.length : 0;
+      if (count < JOB_SKILLS_MIN) return "Select at least one skill";
+      if (count > JOB_SKILLS_MAX) {
+        return `You can select at most ${JOB_SKILLS_MAX} skills`;
+      }
+      return "";
+    }
+    case "budgetType": {
+      if (values.budgetType !== "FIXED" && values.budgetType !== "HOURLY") {
+        return "Select a budget type";
+      }
+      return "";
+    }
+    case "budgetAmount": {
+      const raw = values.budgetAmount;
+      if (raw === "" || raw === null || raw === undefined) {
+        return "Budget amount is required";
+      }
+      const num = Number(raw);
+      if (Number.isNaN(num) || !Number.isFinite(num)) {
+        return "Enter a valid number";
+      }
+      if (num <= 0) {
+        return "Budget must be positive";
+      }
+      if (num > JOB_BUDGET_MAX) {
+        return `Budget cannot exceed NPR ${JOB_BUDGET_MAX.toLocaleString()}`;
+      }
+      return "";
+    }
+    case "deadline": {
+      const deadline = (values.deadline || "").trim();
+      if (!deadline) return "";
+      const parsed = Date.parse(deadline);
+      if (Number.isNaN(parsed)) return "Invalid deadline date";
+      if (deadline < getTomorrowDateString() || parsed <= Date.now()) {
+        return "Deadline must be in the future";
+      }
+      return "";
+    }
+    default:
+      return "";
+  }
+}
+
+export function validateJobForm(values) {
+  const fields = [
+    "title",
+    "description",
+    "categoryId",
+    "skillIds",
+    "budgetType",
+    "budgetAmount",
+    "deadline",
+  ];
+  const errors = {};
+  for (const field of fields) {
+    const msg = validateJobField(field, values);
+    if (msg) errors[field] = msg;
+  }
+  return errors;
+}

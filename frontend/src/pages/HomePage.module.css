@@ -4,140 +4,160 @@
   flex-direction: column;
 }
 
-.header {
-  background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.headerInner {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 14px 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logoMark {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background-color: var(--primary);
-  color: #ffffff;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.brandName {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.userActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.userInfo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-right: 4px;
-}
-
-.userName {
-  font-weight: 600;
-  font-size: 0.925rem;
-  color: var(--text-primary);
-}
-
-.roleBadge {
-  padding: 2px 9px;
-  border-radius: 999px;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
 .main {
-  max-width: 960px;
+  max-width: 1040px;
   width: 100%;
   margin: 0 auto;
-  padding: 28px 16px 48px;
+  padding: 28px 16px 56px;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.welcomeCard {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: var(--shadow-sm);
+.jobsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scroll-margin-top: 16px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .title {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
-.subtitle {
-  margin-top: 6px;
+.countText {
+  margin-top: 4px;
+  font-size: 0.925rem;
   color: var(--text-secondary);
-  font-size: 0.95rem;
 }
 
-.placeholderGrid {
+.filtersBar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 760px) {
+  .filtersBar {
+    grid-template-columns: 1.5fr 1fr auto;
+    align-items: end;
+  }
+}
+
+.searchBox,
+.categoryFilter {
+  min-width: 0;
+}
+
+.budgetFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filterLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.segmentBtn {
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segmentBtn + .segmentBtn {
+  border-left: 1px solid var(--border);
+}
+
+.segmentBtn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.segmentBtnActive {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.jobsGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
 }
 
-@media (min-width: 680px) {
-  .placeholderGrid {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+@media (min-width: 720px) {
+  .jobsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.placeholderCard {
+.emptyState {
   background-color: var(--bg-surface);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: 40px 24px;
+  text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
 }
 
-.cardTitle {
-  font-size: 1.1rem;
+.emptyTitle {
+  font-size: 1.15rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
-.cardBody {
+.emptyBody {
   color: var(--text-secondary);
   font-size: 0.925rem;
-  line-height: 1.55;
+  max-width: 420px;
 }
 
-.cardAction {
-  margin-top: 6px;
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.pageInfo {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }

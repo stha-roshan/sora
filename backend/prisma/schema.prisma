@@ -31,6 +31,7 @@ model User {
   updatedAt    DateTime @updatedAt
 
   freelancerProfile FreelancerProfile?
+  jobs Job[]
 
   @@map("users")
 }
@@ -40,6 +41,7 @@ model Category {
   name        String  @unique
   isActive    Boolean @default(true)
   freelancers FreelancerProfile[]
+  jobs Job[]
 
   @@map("categories")
 }
@@ -49,6 +51,7 @@ model Skill {
   name        String  @unique
   isActive    Boolean @default(true)
   freelancers FreelancerSkill[]
+  jobs JobSkill[]
 
   @@map("skills")
 }
@@ -79,4 +82,49 @@ model FreelancerSkill {
 
   @@id([freelancerId, skillId])
   @@map("freelancer_skills")
+}
+
+enum JobStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum BudgetType {
+  FIXED
+  HOURLY
+}
+
+model Job {
+  id           String     @id @default(uuid())
+  clientId     String
+  client       User       @relation(fields: [clientId], references: [id])
+  title        String
+  description  String
+  categoryId   String
+  category     Category   @relation(fields: [categoryId], references: [id])
+  budgetType   BudgetType
+  budgetAmount Decimal    @db.Decimal(12, 2) // NPR
+  deadline     DateTime?
+  status       JobStatus  @default(OPEN)
+  skills       JobSkill[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([clientId])
+  @@index([categoryId])
+  @@index([status])
+  @@map("jobs")
+}
+
+model JobSkill {
+  jobId   String
+  skillId String
+  job     Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  skill   Skill  @relation(fields: [skillId], references: [id])
+
+  @@id([jobId, skillId])
+  @@index([skillId])
+  @@map("job_skills")
 }
